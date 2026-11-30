@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#152b27" />
+  <title>HOWZAT! — A good day spoiled beautifully.</title>
+  <script type="module" crossorigin src="/howzat-preview/pr-150/assets/sprite-ToV5GrUF.js"></script>
+  <link rel="modulepreload" crossorigin href="/howzat-preview/pr-150/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/howzat-preview/pr-150/assets/phaser-B61OQUcB.js">
+  <link rel="modulepreload" crossorigin href="/howzat-preview/pr-150/assets/previewBuild-CNJphcaH.js">
+  <link rel="modulepreload" crossorigin href="/howzat-preview/pr-150/assets/motion-BUuRU8OT.js">
+  <link rel="modulepreload" crossorigin href="/howzat-preview/pr-150/assets/dayBalance-DEeneEt8.js">
+  <link rel="modulepreload" crossorigin href="/howzat-preview/pr-150/assets/rng-VQFrfh1t.js">
+  <link rel="modulepreload" crossorigin href="/howzat-preview/pr-150/assets/mikeTuning04-BkZv1tYS.js">
+  <link rel="modulepreload" crossorigin href="/howzat-preview/pr-150/assets/venueActivity045-CyoWDJ0k.js">
+  <link rel="modulepreload" crossorigin href="/howzat-preview/pr-150/assets/appStorage-SKdLEHjz.js">
+  <link rel="modulepreload" crossorigin href="/howzat-preview/pr-150/assets/mikeTuning-CPbxkGCg.js">
+  <link rel="stylesheet" crossorigin href="/howzat-preview/pr-150/assets/sprite-CCP5UBJH.css">
+</head>
+<body>
+  <main class="cabinet">
+    <div class="game-shell">
+      <header class="masthead">
+        <div class="game-brand">
+          <h1 class="wordmark">HOWZAT<span>!</span></h1>
+          <p>Riverside</p>
+        </div>
+        <div class="game-hud">
+          <section class="arcade-console" aria-label="Arcade challenge">
+            <div class="console-heading">
+              <div class="mode-switch" role="group" aria-label="Game mode">
+                <button data-mode="spectator" aria-pressed="true">Spectator</button>
+                <button data-mode="batting" aria-pressed="false">Batting</button>
+              </div>
+              <div class="challenge-score"><strong id="arcade-score">0</strong><small>points</small></div>
+              <div class="challenge-stats"><span id="arcade-progress"></span><span id="arcade-balls"></span><b id="arcade-combo"></b></div>
+              <button id="arcade-action" class="primary">Start challenge ↗</button>
+            </div>
+            <div id="spectator-tools" class="spectator-tools">
+              <label>Drink <meter id="need-drink" min="0" max="100" low="25" high="50" optimum="90" value="65"></meter><b id="value-drink">65</b></label>
+              <label>Food <meter id="need-food" min="0" max="100" low="25" high="50" optimum="90" value="70"></meter><b id="value-food">70</b></label>
+              <label>Comfort <meter id="need-comfort" min="0" max="100" low="25" high="50" optimum="90" value="80"></meter><b id="value-comfort">80</b></label>
+              <span id="cash">£24</span>
+            </div>
+            <div id="batting-tools" class="batting-tools" hidden>
+              <div class="shot-buttons" role="group" aria-label="Shot selection">
+                <button data-shot="defend">Defend <kbd>1</kbd></button>
+                <button data-shot="drive">Drive <kbd>2</kbd></button>
+                <button data-shot="loft">Loft <kbd>3</kbd></button>
+              </div>
+              <div class="direction-buttons" role="group" aria-label="Shot direction">
+                <button data-direction="leg">← Leg</button><button data-direction="off">Off →</button>
+              </div>
+              <div class="timing-control">
+                <span id="timing-feedback">WATCH THE MARKER</span><span id="gap-label">GAP: OFF →</span>
+                <div class="timing-track" aria-label="Shot timing: tap as the moving marker reaches the gold zone">
+                  <div class="timing-good"></div><div class="timing-perfect"></div><i id="timing-needle"></i>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <nav class="game-tools" aria-label="Game controls">
+          <button id="day-mode">Play the original day</button>
+          <button id="pause">Pause</button>
+          <button id="sound" aria-pressed="true">Sound on</button>
+          <button id="fullscreen" aria-label="Toggle fullscreen" title="Fullscreen">Fullscreen</button>
+          <button id="cast-toggle" aria-expanded="false" aria-controls="cast">Meet the regulars</button>
+        </nav>
+      </header>
+      <div class="game-view">
+        <section class="ground-frame" aria-label="Animated Riverside cricket ground">
+          <div id="stage" role="img" aria-label="Isometric Riverside ground with animated cricket in the foreground, a spectator stand and a concourse"></div>
+          <div id="loading"><span class="loading-ball"></span><strong>Opening the turnstiles…</strong><span>Getting everyone into character.</span></div>
+          <div class="delivery-banner" id="delivery-banner" hidden aria-hidden="true"><strong></strong><small></small></div>
+          <div id="toast" class="toast" aria-live="polite"></div>
+          <div id="run-result" class="run-result" hidden><div class="result-card"><span id="result-kicker" class="eyebrow"></span><h2 id="result-title"></h2><strong id="result-score"></strong><span class="result-points">ARCADE POINTS</span><p id="result-detail"></p><p id="result-quip"></p><div><button id="play-again" class="primary">ANOTHER INNINGS ↗</button><button id="other-mode">TRY THE OTHER MODE</button></div></div></div>
+        </section>
+        <div class="game-feed">
+          <aside class="arcade-updates" aria-label="Challenge updates">
+            <div class="challenge-copy">
+              <h2 id="challenge-name">The perfect day out</h2>
+              <p id="challenge-help"></p><span id="best-score">BEST 0</span>
+            </div>
+            <section class="arcade-match-log" aria-labelledby="arcade-log-heading">
+              <h2 id="arcade-log-heading">Match log</h2>
+              <p id="challenge-feedback" class="challenge-feedback" role="status">Choose your challenge, then start a new run.</p>
+              <ol id="arcade-log" class="day-match-log" aria-labelledby="arcade-log-heading" aria-live="polite" tabindex="0"></ol>
+            </section>
+            <section class="control-desk" aria-label="Ground controls">
+              <h2>Mike &amp; JB</h2>
+              <p id="mike-status">The usual seats. The usual nonsense.</p>
+              <p id="moment">MIKE IS WATCHING THE CRICKET</p>
+              <div class="venue-buttons">
+                <button data-venue="bar">The Twelfth Man <kbd>1</kbd></button>
+                <button data-venue="food">Beefy’s Burgers <kbd>2</kbd></button>
+                <button data-venue="toilets">Fine Leg Toilets <kbd>3</kbd></button>
+                <button id="tour">Take a wander with JB</button>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </div>
+    <section id="cast" class="cast-gallery" hidden aria-label="The Riverside regulars">
+      <div class="cast-heading"><h2>The Riverside regulars</h2><output id="performance" role="none">Warming up…</output></div>
+      <div id="cast-grid"></div>
+    </section>
+  </main>
+</body>
+</html>
